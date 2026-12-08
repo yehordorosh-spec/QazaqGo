@@ -1,18 +1,36 @@
 # QazaqGo
 
-Capacitor mobile app for Android and iOS with Supabase Auth and PostgreSQL.
+Мобильное приложение для изучения казахского языка. Веб-интерфейс упаковывается в Android APK с помощью Capacitor и собирается в GitHub Actions.
 
-## Setup
-1. Put the Supabase project URL and publishable/anon key in `www/config.js`. Never expose a service-role key.
-2. Apply `supabase/migrations/202612080001_qazaqgo_core.sql` in Supabase SQL Editor.
-3. Run `npm install`, `npx cap add android`, then `npx cap sync android`.
-4. For an APK, push to `main`; GitHub Actions builds a debug APK. Download it from Actions → workflow run → Artifacts.
+## Структура
+- `www/` — интерфейс приложения и клиентская логика.
+- `supabase/migrations/` — SQL-схема и политики доступа.
+- `.github/workflows/build-android.yml` — автоматическая сборка APK.
 
-## Admin
-After registering the trusted admin account, run this in Supabase SQL Editor:
-```sql
-update public.profiles set role = 'admin' where email = 'YOUR_ADMIN_EMAIL';
+## Android APK
+1. Открой вкладку **Actions** в репозитории.
+2. Выбери **Build QazaqGo Android APK**.
+3. Нажми **Run workflow** или дождись сборки после push в `main`.
+4. Открой успешный запуск и скачай артефакт `qazaqgo-debug-apk`.
+5. Внутри будет `app-debug.apk` — debug-сборка для установки и тестирования.
+
+## Supabase
+Приложение использует проект Supabase, указанный в `www/config.js`. В клиенте хранится только publishable key; секретный service-role key в приложение добавлять нельзя. Доступ к данным ограничивается RLS.
+
+В проекте используются отдельные таблицы `qg_*`; старые таблицы, если они существуют, не являются частью этой версии приложения. SQL-миграции в папке `supabase/migrations` описывают структуру для отдельного развёртывания. В уже настроенном проекте QazaqGo эти миграции применены ранее.
+
+Администратор: после регистрации аккаунта с адресом `Yehor.dorosh@gmail.com` backend назначает роль `admin`. Панель администратора отображается в приложении для аккаунта с этой ролью.
+
+## Локальная сборка
+```bash
+npm install
+npx cap add android
+npx cap sync android
+cd android
+./gradlew assembleDebug
 ```
 
-## Notes
-The starter lesson set is a small seed. The provided `Index.html.pdf` is a print/export of HTML source with broken line wrapping and bidi text, so it cannot safely be used as the original production HTML without a clean `.html` source. Kaspi/Halyk requests are manual; no payment gateway is implemented.
+APK будет создан в `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+## Ограничения текущей версии
+В приложении находится стартовый набор уроков. Ручная обработка заявок Kaspi/Halyk не является автоматическим банковским платежным шлюзом.
