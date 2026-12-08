@@ -4,18 +4,15 @@ on:
   push:
     branches: [main]
     paths:
-      - 'qazaqgo-source.zip.b64'
+      - 'package.json'
+      - 'www/**'
+      - 'capacitor.config.json'
       - '.github/workflows/build-android.yml'
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Restore project source
-        run: |
-          base64 -d qazaqgo-source.zip.b64 > /tmp/qazaqgo.zip
-          unzip -oq /tmp/qazaqgo.zip -d /tmp/qg
-          cp -a /tmp/qg/qazaqgo/. .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
