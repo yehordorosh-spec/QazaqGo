@@ -1,0 +1,7 @@
+{
+  "appId": "kz.qazaqgo.app",
+  "appName": "QazaqGo",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": { "androidScheme": "https" }
+}
